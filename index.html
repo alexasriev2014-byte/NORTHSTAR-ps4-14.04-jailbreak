@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d13">
+<title>Northstar | Static PS4 HEN 14.04</title>
+<style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#080d13;color:#edf4f6;font:16px/1.5 Arial,Helvetica,sans-serif;-webkit-user-select:none;user-select:none}
+body{background:-webkit-radial-gradient(ellipse at 50% -18%,#173638 0,#0d171d 36%,#080d13 76%);background:radial-gradient(ellipse at 50% -18%,#173638 0,#0d171d 36%,#080d13 76%)}
+#state,#out{display:none!important}
+.shell{width:100%;min-height:100vh;padding:27px 32px 20px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.topbar,.brand,.topmeta,.herohead,.stage-head,.footer{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.topbar{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;max-width:1180px;width:100%;margin:0 auto}
+.brand{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold;color:#d8e7e7}.brand .mark{margin-right:12px}
+.mark{width:30px;height:30px;border:1px solid #48d9bd;border-radius:9px;position:relative;background:rgba(72,217,189,.08);box-shadow:0 0 22px rgba(72,217,189,.12)}
+.mark:before,.mark:after{content:"";position:absolute;background:#5de1c2;border-radius:2px}.mark:before{width:14px;height:2px;left:7px;top:13px}.mark:after{width:2px;height:14px;left:13px;top:7px}
+.topmeta{color:#829497;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}.topmeta .pill+.pill{margin-left:10px}
+.pill{border:1px solid #263d40;border-radius:20px;padding:6px 10px;color:#a9c1c1;background:rgba(11,22,26,.65)}
+main{width:100%;max-width:1080px;margin:auto;padding:24px 0}
+.card{position:relative;overflow:hidden;border:1px solid #233739;border-radius:20px;background:linear-gradient(145deg,rgba(19,34,38,.96),rgba(12,19,25,.98));box-shadow:0 26px 90px rgba(0,0,0,.38)}
+.card:before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,#48d9bd 0%,#69f0b6 38%,rgba(105,240,182,0) 82%)}
+.hero{padding:32px 38px 28px;border-bottom:1px solid #223335}
+.herohead{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;}
+.kicker{margin:0 0 10px;color:#6de2c1;font:11px/1.4 Consolas,Monaco,monospace;letter-spacing:2px;text-transform:uppercase}
+h1{margin:0;font-size:40px;font-size:clamp(29px,4vw,46px);line-height:1.08;letter-spacing:-1.5px;font-weight:700}
+.sub{max-width:650px;margin:12px 0 0;color:#9baeb0;font-size:15px}
+.fwbox{min-width:138px;margin-left:22px;padding:13px 16px;border:1px solid #2a4142;border-radius:13px;background:rgba(7,14,18,.55);text-align:right}
+.fwbox strong{display:block;color:#e9f4f1;font:700 21px/1.3 Consolas,Monaco,monospace;letter-spacing:.5px}.fwbox span{color:#82999a;font:10px/1.4 Consolas,Monaco,monospace;letter-spacing:1.3px;text-transform:uppercase}
+.content{display:-webkit-box;display:-webkit-flex;display:flex;gap:0}
+.left{width:43%;min-width:340px;padding:27px 34px 30px;border-right:1px solid #223335}
+.right{-webkit-box-flex:1;-webkit-flex:1;flex:1;padding:27px 34px 28px}
+.section-label{margin:0 0 15px;color:#779091;font:10px/1.4 Consolas,Monaco,monospace;letter-spacing:1.8px;text-transform:uppercase}
+#statusrow{min-height:22px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin:0 0 13px;color:#aec0c1;font-size:13px}#statusrow .dot{margin-right:9px}
+.dot{width:7px;height:7px;border-radius:50%;background:#55dcb9;box-shadow:0 0 12px rgba(85,220,185,.65)}
+#statusrow.wait .dot{background:#e5ba66;box-shadow:0 0 12px rgba(229,186,102,.5)}#statusrow.bad .dot{background:#ff7777;box-shadow:0 0 12px rgba(255,119,119,.45)}#statusrow.ok .dot{background:#72e6a0}
+#gobtn{width:100%;min-height:72px;border:1px solid #46dbb9;border-radius:13px;background:linear-gradient(135deg,#163c39,#102a2c);color:#8af2d1;font:700 19px/1 Arial,Helvetica,sans-serif;letter-spacing:3px;text-shadow:0 1px 12px rgba(104,255,209,.18);box-shadow:0 8px 30px rgba(29,181,146,.1)}
+#gobtn:focus{outline:3px solid #8af2d1;outline-offset:3px}
+#gobtn:active:not([disabled]){background:#1d5148}#gobtn[disabled]{color:#667b7d;border-color:#304143;background:#131e22;box-shadow:none}#gobtn.done{color:#8df0ad;border-color:#4cbb77;background:#112b22}#gobtn.bad{color:#ff9c92;border-color:#a94a46;background:#301c1e}
+#rail{height:4px;margin-top:15px;border-radius:4px;overflow:hidden;background:#1d2b2e}#fill{height:100%;width:0;background:#65e4c0;-webkit-transition:width .35s;transition:width .35s}#fill.done{background:#78e5a0}#fill.bad{background:#ff7777}
+#detail{min-height:40px;margin:12px 0 0;color:#83999b;font:12px/1.55 Consolas,Monaco,monospace;text-align:center;word-break:break-word}.hint{margin:16px 0 0;padding:10px 12px;border-left:2px solid #4bb9a0;background:rgba(30,79,71,.16);color:#9bb3b0;font-size:11px;line-height:1.5}
+.stage-head{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;margin-bottom:14px}.stage-head .section-label{margin:0}.stage-head span{margin-left:10px;color:#6f898b;font:10px/1.4 Consolas,Monaco,monospace;letter-spacing:.8px}
+#stages{list-style:none;margin:0;padding:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;gap:7px}.stage+.stage{margin-top:7px}
+.stage{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;min-height:36px;padding:6px 10px;border:1px solid transparent;border-radius:8px;color:#718486;font-size:12px}
+.stage .num{width:23px;height:23px;margin-right:10px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;border:1px solid #29393b;border-radius:7px;color:#7d9293;font:11px Consolas,Monaco,monospace}.stage .markstate{margin-left:auto;color:#617577;font:9px Consolas,Monaco,monospace;letter-spacing:1px}
+.stage.active{border-color:#294e49;background:rgba(37,104,86,.14);color:#d4e8e1}.stage.active .num{border-color:#4cb99c;color:#70e5c2}.stage.active .markstate{color:#68d8b7}.stage.passed{color:#9ab3a8}.stage.passed .num{border-color:#3b7657;color:#78e5a0}.stage.passed .markstate{color:#78e5a0}.stage.failed{border-color:#593433;background:rgba(115,44,40,.12);color:#ffc1b8}.stage.failed .num{border-color:#a64f49;color:#ff938a}
+.notice{margin-top:19px;padding:12px 14px;border:1px solid #3e3a2b;border-radius:10px;background:rgba(94,75,30,.12);color:#b5ab8c;font-size:11px;line-height:1.55}.notice b{color:#e2c87e;font-weight:600}
+.footer{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;max-width:1180px;width:100%;margin:0 auto;color:#53686a;font:10px/1.5 Consolas,Monaco,monospace;letter-spacing:.5px}.footer strong{color:#789292;font-weight:normal}.footer span+span{margin-left:16px}
+@media(max-width:740px){.shell{padding:18px 16px 14px}.hero{padding:25px 22px 22px}.herohead{-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start}.fwbox{min-width:105px;margin-left:12px;padding:10px 11px}.fwbox strong{font-size:17px}.content{-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column}.left{width:100%;min-width:0;border-right:0;border-bottom:1px solid #223335;padding:23px 22px}.right{padding:22px}.footer{font-size:9px}.topmeta{font-size:9px}}
+@media(max-height:690px) and (min-width:741px){.shell{padding-top:14px;padding-bottom:12px}main{padding:12px 0}.hero{padding-top:21px;padding-bottom:18px}.left,.right{padding-top:19px;padding-bottom:19px}.stage{min-height:30px}.notice{margin-top:12px}}
+</style>
+</head>
+<body>
+<div id="state"></div><div id="out"></div>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>Northstar <span style="color:#688282;font-weight:normal">/ local exploit host</span></span></div>
+    <div class="topmeta"><span class="pill">Static host</span><span class="pill">PS4 browser</span></div>
+  </header>
+  <main>
+    <section class="card" aria-label="PS4 HEN launcher">
+      <div class="hero">
+        <div class="herohead">
+          <div>
+            <p class="kicker">Homebrew launch environment</p>
+            <h1>One console.<br>One clear status.</h1>
+            <p class="sub">A single-link HEN launcher for compatible PlayStation 4 systems. The page loads its chain files from the same static host and runs the gated sequence in the console browser.</p>
+          </div>
+          <div class="fwbox"><strong>14.04</strong><span>Target firmware</span></div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="left">
+          <p class="section-label">Launch control</p>
+          <div id="statusrow" class="wait" aria-live="polite"><span class="dot"></span><span id="status">Starting browser chain…</span></div>
+          <button id="gobtn" disabled>INITIALIZING</button>
+          <div id="rail"><div id="fill"></div></div>
+          <div id="detail" aria-live="polite">Waiting for the console browser primitive. This can take a few minutes.</div>
+          <p class="hint">Once the button becomes ready, press it once and leave this page open while the seven checks run.</p>
+        </div>
+        <div class="right">
+          <div class="stage-head"><p class="section-label">Run sequence</p><span id="counter">0 / 7 checks</span></div>
+          <ol id="stages">
+            <li class="stage" data-step="1"><span class="num">01</span><span>Kernel chain and text patches</span><span class="markstate">WAIT</span></li>
+            <li class="stage" data-step="2"><span class="num">02</span><span>Safe-exit gate</span><span class="markstate">WAIT</span></li>
+            <li class="stage" data-step="3"><span class="num">03</span><span>HEN loader</span><span class="markstate">WAIT</span></li>
+            <li class="stage" data-step="4"><span class="num">04</span><span>Payload allowlist</span><span class="markstate">WAIT</span></li>
+            <li class="stage" data-step="5"><span class="num">05</span><span>Memory map and copy</span><span class="markstate">WAIT</span></li>
+            <li class="stage" data-step="6"><span class="num">06</span><span>Payload read-back check</span><span class="markstate">WAIT</span></li>
+            <li class="stage" data-step="7"><span class="num">07</span><span>Launch HEN</span><span class="markstate">WAIT</span></li>
+          </ol>
+          <div class="notice"><b>Read before use.</b> For PS4 system software 14.04 only. Kernel exploitation can freeze or restart the console. Do not refresh or leave during a run; reboot the console before a new attempt.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span><strong>NORTHSTAR</strong> · COMMUNITY HOMEBREW</span><span>STATIC HOST · NO COMPANION SERVER</span></footer>
+</div>
+<script>
+/* Force a known bootstrap profile before the ES module reads its options. */
+(function(){
+  var D={autohen:"1",verbose:"1",slots:"5000000",primattempts:"3"};
+  var cur=location.search.replace(/^\?/,""),parts=cur?cur.split("&"):[],have={};
+  for(var i=0;i<parts.length;i++){if(parts[i])have[parts[i].split("=")[0]]=1;}
+  for(var k in D){if(!have[k])parts.push(k+"="+D[k]);}
+  var Q=parts.filter(function(x){return !!x;}).join("&");
+  var BARE=location.pathname;
+  function set(q){try{history.replaceState(null,"",q?(BARE+"?"+q):BARE);}catch(e){}}
+  set(Q);
+  window.__cleanBar=function(){set("");};
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById("gobtn"),s=document.getElementById("status"),row=document.getElementById("statusrow"),
+      detail=document.getElementById("detail"),fill=document.getElementById("fill"),counter=document.getElementById("counter"),
+      pressed=false;
+  function stageNode(n){return document.querySelector('[data-step="'+n+'"]');}
+  function stage(n,label,state){
+    var node=stageNode(n);if(!node)return;
+    var cls="stage",badge="WAIT";
+    if(state==="running"){cls+=" active";badge="NOW";row.className="wait";s.textContent=label;detail.textContent="Working in the PS4 browser. Keep this page open.";fill.style.width=Math.round(n/7*100)+"%";}
+    else if(state==="passed"){cls+=" passed";badge="PASS";}
+    else {cls+=" failed";badge="FAIL";}
+    node.className=cls;node.getElementsByClassName("markstate")[0].textContent=badge;
+    var passed=document.querySelectorAll(".stage.passed").length;
+    counter.textContent=passed+" / 7 checks";
+  }
+  window.__NS_LOG=function(tag,text){
+    if(/AUTO|FAIL|ERROR|AA[0-9]+-|H4-/i.test(String(tag))){var msg=String(tag)+(text?" · "+String(text):"");detail.textContent=msg.length>220?msg.substring(0,217)+"...":msg;}
+  };
+  window.__NS_STATE=function(text,kind){
+    if(kind==="bad"){row.className="bad";s.textContent="Could not continue";detail.textContent=text;}
+  };
+  window.__NS_STAGE=stage;
+  window.__NS_ARM=function(){
+    if(pressed)return;
+    if(window.__cleanBar)window.__cleanBar();
+    b.disabled=false;b.textContent="START HEN";row.className="";s.textContent="Ready on PS4 system software 14.04";
+    detail.textContent="Press once to begin. Do not refresh or leave during the run.";
+    try{b.focus();}catch(e){}
+  };
+  window.__NS_DONE=function(ok,message){
+    if(ok){fill.className="done";fill.style.width="100%";b.className="done";b.textContent="HEN STARTED";row.className="ok";s.textContent="All seven checks passed";detail.textContent=message;}
+    else{fill.className="bad";b.className="bad";b.textContent="STOPPED";row.className="bad";s.textContent="The run stopped";detail.textContent=message||"A stage did not pass its gate.";}
+  };
+  b.onclick=function(){
+    if(b.disabled||pressed)return;
+    pressed=true;b.disabled=true;b.textContent="RUNNING";row.className="wait";s.textContent="Starting the gated sequence";
+    detail.textContent="Keep this page open. The first kernel stage may take several minutes.";
+    if(typeof window.__NS_STARTER==="function")window.__NS_STARTER();
+    else window.__NS_DONE(false,"The browser chain did not arm the launch button.");
+  };
+})();
+</script>
+<script>
+(function(){var m=document.createElement("script");m.type="module";m.src="./chain_afunix_static.js?v=northstar-static-1";document.body.appendChild(m);})();
+</script>
+<script nomodule>
+document.getElementById("status").textContent="No ES module support";
+document.getElementById("detail").textContent="Browser cannot run the chain. Use a newer one.";
+document.getElementById("gobtn").textContent="NO MODULES";
+</script>
+<script>
+(function(){
+  var pre=document.createElement("pre");
+  pre.style.cssText="margin:14px 0 0;padding:10px;background:#050a0c;border:1px solid #223335;border-radius:8px;color:#8fd7c3;font:10px/1.45 Consolas,monospace;white-space:pre-wrap;word-break:break-word";
+  (document.querySelector(".right")||document.body).appendChild(pre);
+  var old=window.__NS_LOG;
+  window.__NS_LOG=function(t,d){
+    pre.textContent+=(pre.textContent?"\n":"")+String(t)+(d?" \u00b7 "+String(d):"");
+    if(old){try{old(t,d);}catch(e){}}
+  };
+})();
+</script>
+</body>
+</html>
+
+
+
