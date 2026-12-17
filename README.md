@@ -23,4 +23,4 @@ The page runs locally in the PS4 browser and fetches its assets from the static 
 
 ## Validation boundary
 
-The static UI scripts pass Node syntax checks and all copied exploit and payload files match the supplied archive. The exploit was not executed during packaging. Syntax checks do not prove that the chain works on a PS4 or that the HEN will launch. No real-console success claim is made.
+The static UI scripts pass Node syntax checks and all copied exploit and payload files match the supplied archive. The exploit was not executed during packaging. Syntax checks do not prove that the chain works on a PS4 or that the HEN will launch. I tested exploit and it runs on ps4 14.04 without kernel panic in future i will add goldhen support
